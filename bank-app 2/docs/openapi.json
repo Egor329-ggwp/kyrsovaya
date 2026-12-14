@@ -1,0 +1,728 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BankOptima API",
+    "version": "1.0.0",
+    "description": "Описание REST API. Полная автогенерируемая версия — /openapi.json на запущенном сервере."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "tags": [
+          "Авторизация"
+        ],
+        "summary": "Регистрация клиента",
+        "description": "Доступ: —.",
+        "responses": {
+          "201": {
+            "description": "Ответ 201"
+          },
+          "409": {
+            "description": "Ответ 409"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "ivan@example.com",
+                "password": "Passw0rd1",
+                "full_name": "Иван Петров",
+                "phone": "+79991234567"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "Авторизация"
+        ],
+        "summary": "Вход, получение JWT",
+        "description": "Доступ: —.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "401": {
+            "description": "Ответ 401"
+          },
+          "429": {
+            "description": "Ответ 429"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "email": "ivan@example.com",
+                "password": "Client123!"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "Авторизация"
+        ],
+        "summary": "Текущий пользователь",
+        "description": "Доступ: любая.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "401": {
+            "description": "Ответ 401"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/accounts": {
+      "get": {
+        "tags": [
+          "Счета"
+        ],
+        "summary": "Список моих счетов",
+        "description": "Доступ: любая.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "401": {
+            "description": "Ответ 401"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "Счета"
+        ],
+        "summary": "Открыть счёт",
+        "description": "Доступ: любая.",
+        "responses": {
+          "201": {
+            "description": "Ответ 201"
+          },
+          "401": {
+            "description": "Ответ 401"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "currency": "RUB"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/accounts/{account_id}": {
+      "get": {
+        "tags": [
+          "Счета"
+        ],
+        "summary": "Получить счёт",
+        "description": "Доступ: владелец.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "401": {
+            "description": "Ответ 401"
+          },
+          "404": {
+            "description": "Ответ 404"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "tags": [
+          "Счета"
+        ],
+        "summary": "Закрыть счёт (баланс = 0)",
+        "description": "Доступ: владелец.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "404": {
+            "description": "Ответ 404"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/transfers": {
+      "post": {
+        "tags": [
+          "Операции"
+        ],
+        "summary": "Перевод между счетами",
+        "description": "Доступ: владелец списываемого счёта.",
+        "responses": {
+          "201": {
+            "description": "Ответ 201"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "404": {
+            "description": "Ответ 404"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "from_account_id": 1,
+                "to_account_number": "40817810000000000003",
+                "amount": "1500.00",
+                "description": "Оплата"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/transactions": {
+      "get": {
+        "tags": [
+          "Операции"
+        ],
+        "summary": "История операций (account_id, limit, offset)",
+        "description": "Доступ: любая.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "401": {
+            "description": "Ответ 401"
+          },
+          "404": {
+            "description": "Ответ 404"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/loans": {
+      "post": {
+        "tags": [
+          "Кредиты"
+        ],
+        "summary": "Подать заявку на кредит",
+        "description": "Доступ: клиент.",
+        "responses": {
+          "201": {
+            "description": "Ответ 201"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "404": {
+            "description": "Ответ 404"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "account_id": 1,
+                "amount": "300000",
+                "term_months": 24,
+                "monthly_income": "120000",
+                "purpose": "Ремонт"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Кредиты"
+        ],
+        "summary": "Список заявок (клиент — свои, сотрудник — все; ?status=)",
+        "description": "Доступ: любая.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "401": {
+            "description": "Ответ 401"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/loans/{loan_id}": {
+      "delete": {
+        "tags": [
+          "Кредиты"
+        ],
+        "summary": "Отозвать свою заявку",
+        "description": "Доступ: владелец.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "404": {
+            "description": "Ответ 404"
+          }
+        },
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/loans/{loan_id}/decision": {
+      "patch": {
+        "tags": [
+          "Кредиты"
+        ],
+        "summary": "Решение по заявке",
+        "description": "Доступ: employee, admin.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "403": {
+            "description": "Ответ 403"
+          },
+          "404": {
+            "description": "Ответ 404"
+          }
+        },
+        "parameters": [
+          {
+            "name": "loan_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "decision": "approved",
+                "comment": "Одобрено"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/accounts": {
+      "get": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Поиск счетов (?q=)",
+        "description": "Доступ: employee, admin.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "403": {
+            "description": "Ответ 403"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/accounts/{account_id}/deposit": {
+      "post": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Внесение наличных",
+        "description": "Доступ: employee, admin.",
+        "responses": {
+          "201": {
+            "description": "Ответ 201"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "403": {
+            "description": "Ответ 403"
+          },
+          "404": {
+            "description": "Ответ 404"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "amount": "5000.00"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/accounts/{account_id}/withdraw": {
+      "post": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Выдача наличных",
+        "description": "Доступ: employee, admin.",
+        "responses": {
+          "201": {
+            "description": "Ответ 201"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "403": {
+            "description": "Ответ 403"
+          },
+          "404": {
+            "description": "Ответ 404"
+          },
+          "422": {
+            "description": "Ответ 422"
+          }
+        },
+        "parameters": [
+          {
+            "name": "account_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "amount": "1000.00"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/stats": {
+      "get": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Сводная статистика",
+        "description": "Доступ: employee, admin.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "403": {
+            "description": "Ответ 403"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/users": {
+      "get": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Список пользователей (?q=)",
+        "description": "Доступ: admin.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "403": {
+            "description": "Ответ 403"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/admin/users/{user_id}": {
+      "patch": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Изменить роль / заблокировать",
+        "description": "Доступ: admin.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "400": {
+            "description": "Ответ 400"
+          },
+          "403": {
+            "description": "Ответ 403"
+          },
+          "404": {
+            "description": "Ответ 404"
+          }
+        },
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "role": "employee",
+                "is_active": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/admin/audit": {
+      "get": {
+        "tags": [
+          "Администрирование"
+        ],
+        "summary": "Журнал аудита",
+        "description": "Доступ: admin.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          },
+          "403": {
+            "description": "Ответ 403"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "Служебное"
+        ],
+        "summary": "Проверка работоспособности",
+        "description": "Доступ: —.",
+        "responses": {
+          "200": {
+            "description": "Ответ 200"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BankOptima</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>BankOptima</h1>
+    <nav id="nav" hidden></nav>
+    <div id="userbox" hidden><span id="whoami"></span> <button id="logout" class="secondary">Выйти</button></div>
+  </header>
+  <div id="msg" role="status"></div>
+
+  <main id="auth">
+    <section class="card">
+      <h2>Вход</h2>
+      <form id="login-form">
+        <label>Email <input name="email" type="email" required maxlength="255"></label>
+        <label>Пароль <input name="password" type="password" required maxlength="72"></label>
+        <button type="submit">Войти</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>Регистрация</h2>
+      <form id="register-form">
+        <label>ФИО <input name="full_name" required minlength="3" maxlength="255"></label>
+        <label>Email <input name="email" type="email" required maxlength="255"></label>
+        <label>Телефон <input name="phone" placeholder="+79991234567" pattern="\+?\d{10,15}"></label>
+        <label>Пароль (от 8 символов, буквы и цифры) <input name="password" type="password" required minlength="8" maxlength="72"></label>
+        <button type="submit">Зарегистрироваться</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="content" hidden></main>
+  <script src="/app.js"></script>
+</body>
+</html>
